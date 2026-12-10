@@ -241,6 +241,26 @@ footer .label{color:var(--muted)}
 .lbx-dots i.on{background:var(--orange);width:18px;border-radius:4px}
 @media (max-width:820px){.screens{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:150px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.screens .scr{scroll-snap-align:start}.fid-row:first-child .screens{grid-auto-columns:150px}.screens.big{grid-auto-columns:200px}}
 @media (max-width:640px){.lbx{grid-template-columns:0 minmax(0,1fr) 0}.lbx-nav{position:fixed;bottom:14px;z-index:2}.lbx-nav.prev{left:18px}.lbx-nav.next{right:18px}.lbx-stage img{height:calc(100dvh - 190px);width:auto;max-width:calc(100vw - 32px)}.lbx-stage img.zoom{height:calc((100dvh - 190px)*1.8);max-width:none}}
+
+/* doc preview card (shown when the embed can't load) */
+.doc-frame.nofr{height:auto;min-height:0;background:linear-gradient(160deg,rgba(255,236,220,.06),rgba(21,19,17,.9));box-shadow:none}
+.doc-frame.nofr .doc-fallback{position:relative;inset:auto;display:block;background:none;text-align:left;padding:0}
+.dcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0}
+.dcard-info{padding:36px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.dcard-ico{width:46px;height:56px;border-radius:6px;background:#4285F4;position:relative;box-shadow:0 10px 24px rgba(66,133,244,.3)}
+.dcard-ico::before{content:"";position:absolute;right:0;top:0;width:14px;height:14px;background:linear-gradient(225deg,var(--bg) 50%,#A1C2FA 50%);border-radius:0 6px 0 0}
+.dcard-ico::after{content:"";position:absolute;left:11px;right:11px;top:22px;height:2px;background:#fff;box-shadow:0 7px 0 #fff,0 14px 0 #fff}
+.dcard-info .label{color:var(--orange)}
+.dcard-info h3{font-family:var(--display);font-variation-settings:"opsz" 32;font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0}
+.dcard-info p{margin:0;color:var(--soft);font-size:15px;line-height:1.6;max-width:420px}
+.dcard-info .back{align-self:flex-start;margin-top:6px;background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.dcard-info .back:hover{background:#FF6A33}
+.dcard-page{position:relative;margin:28px 28px 0 0;padding:28px 30px 0;background:#fff;color:#202124;border-radius:12px 12px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.6;max-height:330px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);transform:rotate(1.2deg);transform-origin:bottom left}
+.dcard-page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
+.dcard-page b{display:block;font-size:16px;margin-bottom:10px}
+.dcard-page p{margin:0 0 8px}
+.dcard-page .q{font-weight:700;margin-top:10px}
+@media (max-width:820px){.dcard{grid-template-columns:minmax(0,1fr)}.dcard-info{padding:26px 22px 10px}.dcard-page{margin:16px 18px 0;transform:none;max-height:240px}.dcard-info h3{font-size:22px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -362,7 +382,6 @@ footer .label{color:var(--muted)}
 </div>
 <footer><div class="wrap"><a class="logo" href="../">Devonte Lodge</a><span class="label">Design Project B · University of Maryland · 2026</span><a class="back" href="../#case-studies">← All work</a></div></footer>
 <script>
-if(/claude/i.test(location.hostname)){document.querySelectorAll('.doc-frame iframe').forEach(f=>f.remove());}
 (function(){const tabs=[...document.querySelectorAll('.doc-tabs button')],fr=document.getElementById('ivFrame'),op=document.getElementById('ivOpen'),fb=fr&&fr.parentElement.querySelector('.doc-fallback a');
   tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t)); const u='https://docs.google.com/document/d/'+t.dataset.doc; if(fr) fr.src=u+'/preview'; op.href=u+'/edit?usp=sharing'; if(fb) fb.href=op.href;}));})();
 </script>
@@ -383,6 +402,19 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbxStage')close
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
 lb.addEventListener('touchstart',e=>{if(e.touches.length===1)tx=e.touches[0].clientX;},{passive:true});
 lb.addEventListener('touchend',e=>{if(tx===null||img.classList.contains('zoom'))return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);},{passive:true});
+})();
+</script>
+<script>
+(function(){const CARDS={"1-XsN_w828IWVVhzy2HxFv6hP9EGZfbc0y4Ela0MWAmU": "<div class=\"dcard\"><div class=\"dcard-info\"><span class=\"dcard-ico\" aria-hidden=\"true\"></span><span class=\"label\">B2 · Interview</span><h3>Interview with a UMD senior</h3><p>Where a senior studies, when those spaces get crowded, and how it feels to walk in and find no seats.</p><a class=\"back\" href=\"https://docs.google.com/document/d/1-XsN_w828IWVVhzy2HxFv6hP9EGZfbc0y4Ela0MWAmU/edit?usp=sharing\" target=\"_blank\" rel=\"noopener\">Open in Google Docs ↗</a></div><div class=\"dcard-page\" aria-hidden=\"true\"><b>Interview: UMD senior</b><p class=\"q\">Which spaces do you most frequently use on campus?</p><p>Hornbake, LaPlata and the business school.</p><p class=\"q\">How do you feel when you enter a space that is packed?</p><p>I feel tired and discouraged. My bag is heavy, so knowing I have to keep walking to a different building or floor feels draining.</p><p class=\"q\">How much time do you spend looking for spots?</p><p>About 5 minutes once I'm in a building.</p></div></div>", "1rynufgXU_1NruYs-9iO6_Z5_O6Im5iS6Poe0uCP4GMQ": "<div class=\"dcard\"><div class=\"dcard-info\"><span class=\"dcard-ico\" aria-hidden=\"true\"></span><span class=\"label\">B3 · Interview</span><h3>Interview with a master's student</h3><p>How a graduate student finds focus space, the peak times they avoid, and how long they search before giving up.</p><a class=\"back\" href=\"https://docs.google.com/document/d/1rynufgXU_1NruYs-9iO6_Z5_O6Im5iS6Poe0uCP4GMQ/edit?usp=sharing\" target=\"_blank\" rel=\"noopener\">Open in Google Docs ↗</a></div><div class=\"dcard-page\" aria-hidden=\"true\"><b>Interview 1</b><p class=\"q\">Which spaces do you most frequently use on campus?</p><p>Smith business school common areas.</p><p class=\"q\">Do you know what times your favorite spaces are most crowded?</p><p>1pm to 3pm. I always try to avoid them.</p><p class=\"q\">How much time do you spend looking for spots?</p><p>7 to 10 minutes. I leave if I can't find a spot where I can focus.</p></div></div>", "1DNZcl59KSNWkqEbhOUvGJSCvAyQmxbuZTOcZ1quVY8A": "<div class=\"dcard\"><div class=\"dcard-info\"><span class=\"dcard-ico\" aria-hidden=\"true\"></span><span class=\"label\">B5 · User testing</span><h3>User testing results</h3><p>Feedback from three UMD students who tested the full prototype, with the third session focused on the map.</p><a class=\"back\" href=\"https://docs.google.com/document/d/1DNZcl59KSNWkqEbhOUvGJSCvAyQmxbuZTOcZ1quVY8A/edit?usp=sharing\" target=\"_blank\" rel=\"noopener\">Open in Google Docs ↗</a></div><div class=\"dcard-page\" aria-hidden=\"true\"><b>User testing · Nov 30, 2026</b><p class=\"q\">1st user: senior</p><p>\"I like how you can see where your friends are and see where to go.\"</p><p class=\"q\">2nd user: junior</p><p>Navigating the app was simple enough. Hard to look through without color.</p><p class=\"q\">3rd user: recent graduate</p><p>Everything seemed very straightforward and the interface is easy to navigate. Rated it 4.5 out of 5.</p></div></div>"};
+  const blocked=/claude/i.test(location.hostname);
+  document.querySelectorAll('.doc-frame').forEach(fr=>{const ifr=fr.querySelector('iframe'),fb=fr.querySelector('.doc-fallback');
+    const id=()=>{const f=fr.querySelector('iframe');return (f?f.dataset.doc||f.src:fr.dataset.doc||'').split('/d/')[1]?.split('/')[0]||fr.dataset.doc};
+    fr.dataset.doc=(ifr&&ifr.src.split('/d/')[1]||'').split('/')[0];
+    const paint=()=>{const c=CARDS[fr.dataset.doc]; if(c&&fb) fb.innerHTML=c;};
+    paint(); fr._paint=paint;
+    if(blocked&&ifr){ifr.remove(); fr.classList.add('nofr');}
+  });
+  document.querySelectorAll('.doc-tabs button').forEach(b=>b.addEventListener('click',()=>{const fr=document.getElementById('ivFrame')?.parentElement||document.querySelector('.doc-frame'); fr.dataset.doc=b.dataset.doc; fr._paint&&fr._paint();}));
 })();
 </script>
 </body>

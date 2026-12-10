@@ -160,6 +160,26 @@ footer .label{color:var(--muted)}
 .doc-fallback{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#151311;color:var(--soft);text-align:center}
 .doc-fallback p{margin:0}
 @media (max-width:640px){.doc-frame{border-radius:16px;height:calc(100vh - 110px);min-height:520px}.doc-head{align-items:flex-start}}
+
+/* doc preview card (shown when the embed can't load) */
+.doc-frame.nofr{height:auto;min-height:0;background:linear-gradient(160deg,rgba(255,236,220,.06),rgba(21,19,17,.9));box-shadow:none}
+.doc-frame.nofr .doc-fallback{position:relative;inset:auto;display:block;background:none;text-align:left;padding:0}
+.dcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0}
+.dcard-info{padding:36px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.dcard-ico{width:46px;height:56px;border-radius:6px;background:#4285F4;position:relative;box-shadow:0 10px 24px rgba(66,133,244,.3)}
+.dcard-ico::before{content:"";position:absolute;right:0;top:0;width:14px;height:14px;background:linear-gradient(225deg,var(--bg) 50%,#A1C2FA 50%);border-radius:0 6px 0 0}
+.dcard-ico::after{content:"";position:absolute;left:11px;right:11px;top:22px;height:2px;background:#fff;box-shadow:0 7px 0 #fff,0 14px 0 #fff}
+.dcard-info .label{color:var(--orange)}
+.dcard-info h3{font-family:var(--display);font-variation-settings:"opsz" 32;font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0}
+.dcard-info p{margin:0;color:var(--soft);font-size:15px;line-height:1.6;max-width:420px}
+.dcard-info .back{align-self:flex-start;margin-top:6px;background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.dcard-info .back:hover{background:#FF6A33}
+.dcard-page{position:relative;margin:28px 28px 0 0;padding:28px 30px 0;background:#fff;color:#202124;border-radius:12px 12px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.6;max-height:330px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);transform:rotate(1.2deg);transform-origin:bottom left}
+.dcard-page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
+.dcard-page b{display:block;font-size:16px;margin-bottom:10px}
+.dcard-page p{margin:0 0 8px}
+.dcard-page .q{font-weight:700;margin-top:10px}
+@media (max-width:820px){.dcard{grid-template-columns:minmax(0,1fr)}.dcard-info{padding:26px 22px 10px}.dcard-page{margin:16px 18px 0;transform:none;max-height:240px}.dcard-info h3{font-size:22px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -197,9 +217,21 @@ footer .label{color:var(--muted)}
 
 <footer><div class="wrap"><a class="logo" href="../">Devonte Lodge</a><span class="label">INST406 · University of Maryland · 2026</span><a class="back" href="../#case-studies">← All work</a></div></footer>
 <script>
-if(/claude/i.test(location.hostname)){const f=document.querySelector('.doc-frame iframe'); if(f) f.remove();}
 (function(){const els=[...document.querySelectorAll('[data-r]')]; if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'}); els.forEach(e=>io.observe(e));})();
+</script>
+<script>
+(function(){const CARDS={"1SsWRAF65NSjvkJ9NssaDDwUpSeHGzOJjhUY3p-BH-vA": "<div class=\"dcard\"><div class=\"dcard-info\"><span class=\"dcard-ico\" aria-hidden=\"true\"></span><span class=\"label\">INST406 · Case study</span><h3>Competitor analysis: hearing loss app</h3><p>My research on three tools for people who are Deaf or hard of hearing: their features, strengths, weaknesses and what our app should do differently.</p><a class=\"back\" href=\"https://docs.google.com/document/d/1SsWRAF65NSjvkJ9NssaDDwUpSeHGzOJjhUY3p-BH-vA/edit?usp=sharing\" target=\"_blank\" rel=\"noopener\">Open in Google Docs ↗</a></div><div class=\"dcard-page\" aria-hidden=\"true\"><b>Competitor analysis: Hearing loss app</b><p class=\"q\">Overview</p><p>Our three competitors help people hear or notice sounds at home, at work and in conversation, but none of them help guide a user safely through a street crossing or a transit station.</p><p class=\"q\">Competitors analyzed</p><p>1. Oticon Companion<br>2. Apple Sound Recognition<br>3. Neosensory Sound Awareness</p></div></div>"};
+  const blocked=/claude/i.test(location.hostname);
+  document.querySelectorAll('.doc-frame').forEach(fr=>{const ifr=fr.querySelector('iframe'),fb=fr.querySelector('.doc-fallback');
+    const id=()=>{const f=fr.querySelector('iframe');return (f?f.dataset.doc||f.src:fr.dataset.doc||'').split('/d/')[1]?.split('/')[0]||fr.dataset.doc};
+    fr.dataset.doc=(ifr&&ifr.src.split('/d/')[1]||'').split('/')[0];
+    const paint=()=>{const c=CARDS[fr.dataset.doc]; if(c&&fb) fb.innerHTML=c;};
+    paint(); fr._paint=paint;
+    if(blocked&&ifr){ifr.remove(); fr.classList.add('nofr');}
+  });
+  document.querySelectorAll('.doc-tabs button').forEach(b=>b.addEventListener('click',()=>{const fr=document.getElementById('ivFrame')?.parentElement||document.querySelector('.doc-frame'); fr.dataset.doc=b.dataset.doc; fr._paint&&fr._paint();}));
+})();
 </script>
 </body>
 </html>
