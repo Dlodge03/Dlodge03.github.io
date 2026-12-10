@@ -271,6 +271,15 @@ footer .label{color:var(--muted)}
 .doc-col:has(.nofr) .doc-mini{display:none}
 .doc-pair .dcard{grid-template-columns:1fr}.doc-pair .dcard-info{padding:26px 24px 8px}.doc-pair .dcard-page{margin:16px 20px 0;max-height:260px}
 @media (max-width:900px){.doc-pair{grid-template-columns:1fr;gap:36px}}
+/* compact, consistent doc previews */
+.doc-col .dcard{display:block}
+.doc-col .dcard-info .label,.doc-col .dcard-info h3,.doc-col .dcard-info p,.doc-col .dcard-ico,.doc-col .dcard-info{display:none}
+.doc-col .dcard-page{display:block;margin:22px 22px 0;transform:none;max-height:300px;border-radius:10px 10px 0 0}
+.doc-col:has(.nofr) .doc-mini{display:inline-flex}
+.doc-col .doc-frame.nofr{padding:0;background:rgba(255,236,220,.04)}
+.doc-col .doc-fallback,.doc-col .dcard{width:100%}
+.doc-col .dcard-page{width:auto!important;box-sizing:border-box}
+.doc-solo .dcard-page{max-width:760px;margin-left:auto!important;margin-right:auto!important}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -337,11 +346,10 @@ footer .label{color:var(--muted)}
 <section class="s doc-sec"><div class="wrap">
   <div class="doc-head" data-r>
     <div><div class="eyebrow label">02 — Process · Testing</div><h2>What testers <em>said</em><span class="dot">.</span></h2></div>
-    <a class="back doc-open" href="https://docs.google.com/document/d/1DNZcl59KSNWkqEbhOUvGJSCvAyQmxbuZTOcZ1quVY8A/edit?usp=sharing" target="_blank" rel="noopener">Open in Google Docs ↗</a>
   </div>
-  <div class="doc-frame" data-r>
-    <iframe src="https://docs.google.com/document/d/1DNZcl59KSNWkqEbhOUvGJSCvAyQmxbuZTOcZ1quVY8A/preview" title="User testing results (Google Doc)" loading="lazy"></iframe>
-    <div class="doc-fallback"><p>The document can't be shown here.</p><a class="back" href="https://docs.google.com/document/d/1DNZcl59KSNWkqEbhOUvGJSCvAyQmxbuZTOcZ1quVY8A/edit?usp=sharing" target="_blank" rel="noopener">Open in Google Docs ↗</a></div>
+  <div class="doc-col doc-solo" data-r>
+    <div class="doc-col-head"><span class="label">B5 · User testing results</span><a class="doc-mini" href="https://docs.google.com/document/d/1DNZcl59KSNWkqEbhOUvGJSCvAyQmxbuZTOcZ1quVY8A/edit?usp=sharing" target="_blank" rel="noopener">Open ↗</a></div>
+    <div class="doc-frame"><iframe src="https://docs.google.com/document/d/1DNZcl59KSNWkqEbhOUvGJSCvAyQmxbuZTOcZ1quVY8A/preview" title="User testing results (Google Doc)" loading="lazy"></iframe><div class="doc-fallback"></div></div>
   </div>
 </div></section>
 
