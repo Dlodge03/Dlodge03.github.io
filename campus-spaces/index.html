@@ -214,6 +214,33 @@ footer .label{color:var(--muted)}
 .board.solo{justify-self:start;width:min(240px,100%)}
 @media (max-width:820px){.fid-row{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}.board:not(.solo) img{width:auto;max-width:none;height:330px}}
 @media (max-width:640px){.doc-frame{border-radius:16px;height:calc(100vh - 120px);min-height:520px}.doc-head{align-items:flex-start}}
+
+/* individual screens + viewer */
+.screens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.fid-row:first-child .screens{grid-template-columns:minmax(0,180px)}
+.screens.big{gap:16px}
+.scr{all:unset;cursor:zoom-in;display:flex;flex-direction:column;gap:8px;min-width:0}
+.scr img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--field);background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s ease}
+.scr span{font-size:12px;line-height:1.35;color:var(--soft)}
+.scr:hover img,.scr:focus-visible img{transform:translateY(-4px);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.scr:focus-visible img{outline:2px solid var(--orange);outline-offset:3px}
+.lbx{position:fixed;inset:0;z-index:100;background:rgba(8,7,6,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:72px minmax(0,1fr) 72px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.lbx.open{opacity:1;visibility:visible}
+.lbx-stage{grid-column:2;grid-row:2}.lbx-nav.prev{grid-column:1;grid-row:2}.lbx-nav.next{grid-column:3;grid-row:2}.lbx-dots{grid-row:3}
+.lbx-top{grid-row:1;grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.lbx-cap{font-size:13px;color:var(--value)}.lbx-cap b{color:var(--orange);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin-right:10px}
+.lbx-x,.lbx-nav{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,236,220,.3);background:rgba(255,236,220,.06);color:var(--fg);font-size:16px;cursor:pointer;display:grid;place-items:center;transition:background .3s ease,border-color .3s ease}
+.lbx-x:hover,.lbx-nav:hover{background:rgba(255,236,220,.14);border-color:rgba(255,236,220,.55)}
+.lbx-nav{align-self:center;justify-self:center}
+.lbx-stage{display:grid;place-items:center;min-height:0;overflow:auto;padding:4px;touch-action:pan-x pan-y pinch-zoom}
+.lbx-stage img{height:calc(100dvh - 150px);max-width:100%;width:auto;object-fit:contain;border-radius:18px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6);background:transparent;transition:opacity .25s ease,transform .45s cubic-bezier(.22,1,.36,1);cursor:zoom-in}
+.lbx-stage img.zoom{max-width:none;height:calc((100dvh - 150px)*1.8);cursor:zoom-out}
+.lbx-stage img.swap{opacity:0;transform:scale(.97)}
+.lbx-dots{grid-column:1/-1;display:flex;justify-content:center;gap:6px;padding:16px}
+.lbx-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,236,220,.25);transition:background .3s ease,width .3s ease}
+.lbx-dots i.on{background:var(--orange);width:18px;border-radius:4px}
+@media (max-width:820px){.screens{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:150px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.screens .scr{scroll-snap-align:start}.fid-row:first-child .screens{grid-auto-columns:150px}.screens.big{grid-auto-columns:200px}}
+@media (max-width:640px){.lbx{grid-template-columns:0 minmax(0,1fr) 0}.lbx-nav{position:fixed;bottom:14px;z-index:2}.lbx-nav.prev{left:18px}.lbx-nav.next{right:18px}.lbx-stage img{height:calc(100dvh - 190px);width:auto;max-width:calc(100vw - 32px)}.lbx-stage img.zoom{height:calc((100dvh - 190px)*1.8);max-width:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -233,9 +260,28 @@ footer .label{color:var(--muted)}
   </div>
 </div></section>
 
+<section class="s"><div class="wrap s-head">
+  <div data-r><div class="eyebrow label">01 — Context &amp; use cases</div><h2>Who we <em>designed for</em><span class="dot">.</span></h2></div>
+  <div class="s-body">
+    <p data-r>We designed for UMD undergraduates who walk to a dining hall, library or rec center only to find the seats, study spaces or equipment already in use. Students who live on campus or have long days feel it most. Our task was to learn how students decide when and where to use busy campus spaces, then design a mobile app that shows how crowded a building is before they get there.</p>
+    <div class="cards" data-r>
+      <div class="card"><span class="label">Use case 01</span><h3>Find a study spot between classes</h3><p>Check which libraries have open seats before walking over with a heavy bag.</p></div>
+      <div class="card"><span class="label">Use case 02</span><h3>Time a meal or a workout</h3><p>See when a dining hall or the gym is busiest and go when it's calmer.</p></div>
+      <div class="card"><span class="label">Use case 03</span><h3>Meet up with friends</h3><p>See which building friends are in and what people are saying about it.</p></div>
+    </div>
+    <div class="card" data-r><span class="label">Constraints &amp; considerations</span><ul>
+      <li>Used on the go, often while walking between classes, so it has to read at a glance</li>
+      <li>Easy for anyone to use, without deep tech knowledge</li>
+      <li>Has to offer more than the UMD app and UMD Rooms, which students already have</li>
+      <li>Show how busy a whole building is, not just single rooms</li>
+      <li>Map directions must stay clear so users never lose their way</li>
+    </ul></div>
+  </div>
+</div></section>
+
 <section class="s doc-sec"><div class="wrap">
   <div class="doc-head" data-r>
-    <div><div class="eyebrow label">01 — Interviews</div><h2>What students <em>told us</em><span class="dot">.</span></h2></div>
+    <div><div class="eyebrow label">02 — Process · Research</div><h2>What students <em>told us</em><span class="dot">.</span></h2></div>
     <a class="back doc-open" id="ivOpen" href="https://docs.google.com/document/d/1-XsN_w828IWVVhzy2HxFv6hP9EGZfbc0y4Ela0MWAmU/edit?usp=sharing" target="_blank" rel="noopener">Open in Google Docs ↗</a>
   </div>
   <div class="doc-tabs" role="tablist" data-r>
@@ -250,23 +296,17 @@ footer .label{color:var(--muted)}
 
 <section class="s"><div class="wrap">
   <div class="doc-head" data-r>
-    <div><div class="eyebrow label">02 — Prototypes</div><h2>Low to <em>high fidelity</em><span class="dot">.</span></h2></div>
+    <div><div class="eyebrow label">02 — Process · Prototyping</div><h2>Low to <em>high fidelity</em><span class="dot">.</span></h2></div>
     <a class="back doc-open" href="https://www.figma.com/design/0hZXBp9fnDEWdiwWqqs1mr/prototype?node-id=0-1&amp;t=cFGrsXeUm9Cay2wz-1" target="_blank" rel="noopener">View in Figma ↗</a>
   </div>
-  <div class="fid" data-r>
-    <div class="fid-row"><div class="fid-label"><span class="label">Low fidelity</span><p>The first map screen.</p></div>
-      <a class="board solo" href="img/lofi.png" target="_blank" rel="noopener"><img src="img/lofi.png" alt="Low-fidelity map screen" width="279" height="587" loading="lazy"></a></div>
-    <div class="fid-row"><div class="fid-label"><span class="label">Mid fidelity</span><p>Grayscale map with search, filters, hot spots, building details, floors and friends.</p></div>
-      <a class="board" href="img/midfi.png" target="_blank" rel="noopener"><img src="img/midfi.png" alt="Five mid-fidelity screens: map, McKeldin Library details, floors, hot spots and friends" width="1324" height="506" loading="lazy"></a></div>
-    <div class="fid-row"><div class="fid-label"><span class="label">High fidelity</span><p>UMD red and gold, live busyness, activity chart, recommended areas, hot spots and friends.</p></div>
-      <a class="board" href="img/hifi.png" target="_blank" rel="noopener"><img src="img/hifi.png" alt="Five high-fidelity screens: campus map, South Campus Dining details, recommended areas, hot spots and friends" width="1147" height="481" loading="lazy"></a></div>
-  </div>
-  <p class="note" data-r style="margin-top:14px">Tap or click any set of screens to view it full size.</p>
+  <div class="fid" data-r><div class="fid-row"><div class="fid-label"><span class="label">Low fidelity</span><p>The first map screen.</p></div><div class="screens"><button type="button" class="scr" data-i="0" aria-label="View Low fidelity: The first map screen"><img src="img/lofi.png" alt="Low fidelity screen: The first map screen" width="279" height="587" loading="lazy"><span>The first map screen</span></button></div></div><div class="fid-row"><div class="fid-label"><span class="label">Mid fidelity</span><p>Grayscale map with search, filters, hot spots, building details, floors and friends.</p></div><div class="screens"><button type="button" class="scr" data-i="1" aria-label="View Mid fidelity: Map with search and filters"><img src="img/mid-1.png" alt="Mid fidelity screen: Map with search and filters" width="225" height="488" loading="lazy"><span>Map with search and filters</span></button><button type="button" class="scr" data-i="2" aria-label="View Mid fidelity: McKeldin Library details"><img src="img/mid-2.png" alt="Mid fidelity screen: McKeldin Library details" width="226" height="500" loading="lazy"><span>McKeldin Library details</span></button><button type="button" class="scr" data-i="3" aria-label="View Mid fidelity: Recommended floor"><img src="img/mid-3.png" alt="Mid fidelity screen: Recommended floor" width="225" height="500" loading="lazy"><span>Recommended floor</span></button><button type="button" class="scr" data-i="4" aria-label="View Mid fidelity: Hot spots"><img src="img/mid-4.png" alt="Mid fidelity screen: Hot spots" width="227" height="456" loading="lazy"><span>Hot spots</span></button><button type="button" class="scr" data-i="5" aria-label="View Mid fidelity: Friends on the map"><img src="img/mid-5.png" alt="Mid fidelity screen: Friends on the map" width="225" height="468" loading="lazy"><span>Friends on the map</span></button></div></div><div class="fid-row"><div class="fid-label"><span class="label">High fidelity</span><p>UMD red and gold, live busyness, activity chart, recommended areas, hot spots and friends.</p></div><div class="screens"><button type="button" class="scr" data-i="6" aria-label="View High fidelity: Campus map"><img src="img/hi-1.png" alt="High fidelity screen: Campus map" width="217" height="470" loading="lazy"><span>Campus map</span></button><button type="button" class="scr" data-i="7" aria-label="View High fidelity: South Campus Dining details"><img src="img/hi-2.png" alt="High fidelity screen: South Campus Dining details" width="218" height="472" loading="lazy"><span>South Campus Dining details</span></button><button type="button" class="scr" data-i="8" aria-label="View High fidelity: Recommended areas"><img src="img/hi-3.png" alt="High fidelity screen: Recommended areas" width="218" height="471" loading="lazy"><span>Recommended areas</span></button><button type="button" class="scr" data-i="9" aria-label="View High fidelity: Hot spots"><img src="img/hi-4.png" alt="High fidelity screen: Hot spots" width="219" height="478" loading="lazy"><span>Hot spots</span></button><button type="button" class="scr" data-i="10" aria-label="View High fidelity: Friends on the map"><img src="img/hi-5.png" alt="High fidelity screen: Friends on the map" width="217" height="477" loading="lazy"><span>Friends on the map</span></button></div></div></div>
+  <p class="note" data-r style="margin-top:14px">Tap or click any screen to view it larger.</p>
+  <p data-r style="margin:22px 0 0;color:var(--soft);font-size:17px;line-height:1.65;max-width:760px">We started from early concepts and sketches of a campus map showing where it is busy, then built a low-fidelity map, grayscale mid-fidelity screens for search, filters, building details, floors, hot spots and friends, and finally high-fidelity screens in UMD red and gold after user testing.</p>
 </div></section>
 
 <section class="s doc-sec"><div class="wrap">
   <div class="doc-head" data-r>
-    <div><div class="eyebrow label">03 — User testing</div><h2>What testers <em>said</em><span class="dot">.</span></h2></div>
+    <div><div class="eyebrow label">02 — Process · Testing</div><h2>What testers <em>said</em><span class="dot">.</span></h2></div>
     <a class="back doc-open" href="https://docs.google.com/document/d/1DNZcl59KSNWkqEbhOUvGJSCvAyQmxbuZTOcZ1quVY8A/edit?usp=sharing" target="_blank" rel="noopener">Open in Google Docs ↗</a>
   </div>
   <div class="doc-frame" data-r>
@@ -274,7 +314,52 @@ footer .label{color:var(--muted)}
     <div class="doc-fallback"><p>The document can't be shown here.</p><a class="back" href="https://docs.google.com/document/d/1DNZcl59KSNWkqEbhOUvGJSCvAyQmxbuZTOcZ1quVY8A/edit?usp=sharing" target="_blank" rel="noopener">Open in Google Docs ↗</a></div>
   </div>
 </div></section>
+
+<section class="s"><div class="wrap s-head">
+  <div data-r><div class="eyebrow label">02 — Process · Decisions</div><h2>Key decisions <em>&amp; why</em><span class="dot">.</span></h2></div>
+  <div class="s-body">
+    <div class="impl" style="grid-template-columns:minmax(0,1fr)"><ol data-r>
+      <li><div><b>Show busyness in words and a chart</b><span>Each building has a crowdedness description and an activity chart by time of day, because students wanted something quick to read, not one number per room.</span></div></li>
+      <li><div><b>Hot zones on the map</b><span>Highlighting busy areas shows students where to avoid when they need somewhere quiet.</span></div></li>
+      <li><div><b>Make the map the hub</b><span>Every building is on the map, and tapping one opens its details. Testers said the map made campus easy to navigate.</span></div></li>
+      <li><div><b>Add UMD red and gold</b><span>Testers found the grayscale screens hard to look through, so we added color that matches UMD's own sites.</span></div></li>
+      <li><div><b>Keep directions clear</b><span>Users got confused in testing when arrows disappeared, so directions now stay visible.</span></div></li>
+      <li><div><b>Simplify friends</b><span>Testing showed the friends display felt scattered, so we removed the send-message feature and show friends' icons and locations instead.</span></div></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap s-head">
+  <div data-r><div class="eyebrow label">03 — Final outcome</div><h2>How it <em>works</em><span class="dot">.</span></h2></div>
+  <div class="s-body">
+    <div class="screens big" data-r><button type="button" class="scr" data-i="6" aria-label="View High fidelity: Campus map"><img src="img/hi-1.png" alt="High fidelity screen: Campus map" width="217" height="470" loading="lazy"><span>Campus map</span></button><button type="button" class="scr" data-i="7" aria-label="View High fidelity: South Campus Dining details"><img src="img/hi-2.png" alt="High fidelity screen: South Campus Dining details" width="218" height="472" loading="lazy"><span>South Campus Dining details</span></button><button type="button" class="scr" data-i="8" aria-label="View High fidelity: Recommended areas"><img src="img/hi-3.png" alt="High fidelity screen: Recommended areas" width="218" height="471" loading="lazy"><span>Recommended areas</span></button><button type="button" class="scr" data-i="9" aria-label="View High fidelity: Hot spots"><img src="img/hi-4.png" alt="High fidelity screen: Hot spots" width="219" height="478" loading="lazy"><span>Hot spots</span></button><button type="button" class="scr" data-i="10" aria-label="View High fidelity: Friends on the map"><img src="img/hi-5.png" alt="High fidelity screen: Friends on the map" width="217" height="477" loading="lazy"><span>Friends on the map</span></button></div>
+    <p data-r>Students open the app to the campus map, with filters for study, food and gym. Each building shows whether it's quiet or busy. Tapping one, like South Campus Dining, opens how full it is, an activity chart, tags like "few tables open" or "long lines," and which friends are there. "View areas" recommends the quietest spot inside, and Hot Spots and Friends switch what the map shows.</p>
+    <div style="display:flex;flex-direction:column;gap:10px" data-r>
+      <div class="need"><span>Students feel drained walking to a full building.</span><i>→</i><b>See how crowded a building is before leaving.</b></div>
+      <div class="need"><span>Students search for 5 to 10 minutes, then leave.</span><i>→</i><b>Recommended areas point them to open seats right away.</b></div>
+      <div class="need"><span>Students plan from habit and guesswork.</span><i>→</i><b>Activity charts show the best time to go.</b></div>
+      <div class="need"><span>Students text friends to find out where people are.</span><i>→</i><b>Friends on the map make meeting up simple.</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap s-head">
+  <div data-r><div class="eyebrow label">04 — Reflection</div><h2>What I <em>learned</em><span class="dot">.</span></h2></div>
+  <div class="s-body">
+    <div class="two" data-r>
+      <div class="card"><span class="label">What I learned</span><h3>Convenience and looks both matter</h3><ul><li>Students want to save time and energy, not walk across a big campus to find somewhere to be productive.</li><li>Studying is a key part of campus life, and not everyone studies in their room.</li><li>Even a prototype needs to be pleasing to the eye. Every tester brought up color.</li><li>Testing early showed where navigation broke down before we went further.</li></ul></div>
+      <div class="card"><span class="label">What I'd improve next</span><h3>More detail, more timely</h3><ul><li>Availability by floor</li><li>Alerts when a busy space starts to free up</li><li>Wait times for food spots like Chick-fil-A and Panera</li><li>Every dining hall and more study spots</li><li>Testing with newer students, who may need it most</li></ul></div>
+    </div>
+  </div>
+</div></section>
 </main>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Screen viewer" aria-hidden="true">
+  <div class="lbx-top"><span class="lbx-cap" id="lbxCap"></span><button type="button" class="lbx-x" id="lbxClose" aria-label="Close">✕</button></div>
+  <button type="button" class="lbx-nav prev" id="lbxPrev" aria-label="Previous screen">←</button>
+  <div class="lbx-stage" id="lbxStage"><img id="lbxImg" alt=""></div>
+  <button type="button" class="lbx-nav next" id="lbxNext" aria-label="Next screen">→</button>
+  <div class="lbx-dots" id="lbxDots"></div>
+</div>
 <footer><div class="wrap"><a class="logo" href="../">Devonte Lodge</a><span class="label">Design Project B · University of Maryland · 2026</span><a class="back" href="../#case-studies">← All work</a></div></footer>
 <script>
 if(/claude/i.test(location.hostname)){document.querySelectorAll('.doc-frame iframe').forEach(f=>f.remove());}
@@ -284,6 +369,21 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.doc-frame ifra
 <script>
 (function(){const els=[...document.querySelectorAll('[data-r]')]; if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'}); els.forEach(e=>io.observe(e));})();
+</script>
+<script>
+(function(){const S=[{"src": "img/lofi.png", "cap": "The first map screen", "set": "Low fidelity", "n": 1, "of": 1}, {"src": "img/mid-1.png", "cap": "Map with search and filters", "set": "Mid fidelity", "n": 1, "of": 5}, {"src": "img/mid-2.png", "cap": "McKeldin Library details", "set": "Mid fidelity", "n": 2, "of": 5}, {"src": "img/mid-3.png", "cap": "Recommended floor", "set": "Mid fidelity", "n": 3, "of": 5}, {"src": "img/mid-4.png", "cap": "Hot spots", "set": "Mid fidelity", "n": 4, "of": 5}, {"src": "img/mid-5.png", "cap": "Friends on the map", "set": "Mid fidelity", "n": 5, "of": 5}, {"src": "img/hi-1.png", "cap": "Campus map", "set": "High fidelity", "n": 1, "of": 5}, {"src": "img/hi-2.png", "cap": "South Campus Dining details", "set": "High fidelity", "n": 2, "of": 5}, {"src": "img/hi-3.png", "cap": "Recommended areas", "set": "High fidelity", "n": 3, "of": 5}, {"src": "img/hi-4.png", "cap": "Hot spots", "set": "High fidelity", "n": 4, "of": 5}, {"src": "img/hi-5.png", "cap": "Friends on the map", "set": "High fidelity", "n": 5, "of": 5}];const lb=document.getElementById('lbx'),img=document.getElementById('lbxImg'),cap=document.getElementById('lbxCap'),dots=document.getElementById('lbxDots');let i=0,back=null,tx=null;
+function show(n){i=(n+S.length)%S.length;const it=S[i];img.classList.remove('zoom');img.classList.add('swap');setTimeout(()=>{img.onload=()=>img.classList.remove('swap');img.src=it.src;img.alt=it.set+' screen: '+it.cap;if(img.complete)img.classList.remove('swap');setTimeout(()=>img.classList.remove('swap'),600);},120);
+  cap.innerHTML='<b>'+it.set+'</b>'+it.cap+' · '+it.n+' of '+it.of;const same=S.filter(x=>x.set===it.set);dots.innerHTML=same.map(x=>'<i class="'+(x.n===it.n?'on':'')+'"></i>').join('');}
+function open(n){back=document.activeElement;show(n);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('lbxClose').focus();}
+function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';back&&back.focus&&back.focus();}
+document.querySelectorAll('.scr').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.i)));
+document.getElementById('lbxClose').onclick=close;document.getElementById('lbxPrev').onclick=()=>show(i-1);document.getElementById('lbxNext').onclick=()=>show(i+1);
+img.addEventListener('click',()=>img.classList.toggle('zoom'));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbxStage')close();});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+lb.addEventListener('touchstart',e=>{if(e.touches.length===1)tx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',e=>{if(tx===null||img.classList.contains('zoom'))return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);},{passive:true});
+})();
 </script>
 </body>
 </html>
