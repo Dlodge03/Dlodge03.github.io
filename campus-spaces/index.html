@@ -261,6 +261,16 @@ footer .label{color:var(--muted)}
 .dcard-page p{margin:0 0 8px}
 .dcard-page .q{font-weight:700;margin-top:10px}
 @media (max-width:820px){.dcard{grid-template-columns:minmax(0,1fr)}.dcard-info{padding:26px 22px 10px}.dcard-page{margin:16px 18px 0;transform:none;max-height:240px}.dcard-info h3{font-size:22px}}
+.doc-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.doc-col-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.doc-col-head .label{color:var(--orange)}
+.doc-mini{font:500 13px var(--sans);color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;transition:border-color .3s,color .3s}
+.doc-mini:hover{border-color:var(--orange);color:var(--orange)}
+.doc-pair .doc-frame{height:min(1000px,calc(100vh - 160px))}
+.doc-pair .doc-frame.nofr{height:auto}
+.doc-col:has(.nofr) .doc-mini{display:none}
+.doc-pair .dcard{grid-template-columns:1fr}.doc-pair .dcard-info{padding:26px 24px 8px}.doc-pair .dcard-page{margin:16px 20px 0;max-height:260px}
+@media (max-width:900px){.doc-pair{grid-template-columns:1fr;gap:36px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -302,15 +312,16 @@ footer .label{color:var(--muted)}
 <section class="s doc-sec"><div class="wrap">
   <div class="doc-head" data-r>
     <div><div class="eyebrow label">02 — Process · Research</div><h2>What students <em>told us</em><span class="dot">.</span></h2></div>
-    <a class="back doc-open" id="ivOpen" href="https://docs.google.com/document/d/1-XsN_w828IWVVhzy2HxFv6hP9EGZfbc0y4Ela0MWAmU/edit?usp=sharing" target="_blank" rel="noopener">Open in Google Docs ↗</a>
   </div>
-  <div class="doc-tabs" role="tablist" data-r>
-    <button type="button" role="tab" aria-selected="true" data-doc="1-XsN_w828IWVVhzy2HxFv6hP9EGZfbc0y4Ela0MWAmU">B2 · Interview</button>
-    <button type="button" role="tab" aria-selected="false" data-doc="1rynufgXU_1NruYs-9iO6_Z5_O6Im5iS6Poe0uCP4GMQ">B3 · Interview</button>
-  </div>
-  <div class="doc-frame" data-r>
-    <iframe id="ivFrame" src="https://docs.google.com/document/d/1-XsN_w828IWVVhzy2HxFv6hP9EGZfbc0y4Ela0MWAmU/preview" title="Interview notes (Google Doc)" loading="lazy"></iframe>
-    <div class="doc-fallback"><p>The document can't be shown here.</p><a class="back" href="https://docs.google.com/document/d/1-XsN_w828IWVVhzy2HxFv6hP9EGZfbc0y4Ela0MWAmU/edit?usp=sharing" target="_blank" rel="noopener">Open in Google Docs ↗</a></div>
+  <div class="doc-pair">
+    <div class="doc-col" data-r>
+      <div class="doc-col-head"><span class="label">B2 · Interview with a UMD senior</span><a class="doc-mini" href="https://docs.google.com/document/d/1-XsN_w828IWVVhzy2HxFv6hP9EGZfbc0y4Ela0MWAmU/edit?usp=sharing" target="_blank" rel="noopener">Open ↗</a></div>
+      <div class="doc-frame"><iframe src="https://docs.google.com/document/d/1-XsN_w828IWVVhzy2HxFv6hP9EGZfbc0y4Ela0MWAmU/preview" title="Interview with a UMD senior (Google Doc)" loading="lazy"></iframe><div class="doc-fallback"></div></div>
+    </div>
+    <div class="doc-col" data-r>
+      <div class="doc-col-head"><span class="label">B3 · Interview with a master's student</span><a class="doc-mini" href="https://docs.google.com/document/d/1rynufgXU_1NruYs-9iO6_Z5_O6Im5iS6Poe0uCP4GMQ/edit?usp=sharing" target="_blank" rel="noopener">Open ↗</a></div>
+      <div class="doc-frame"><iframe src="https://docs.google.com/document/d/1rynufgXU_1NruYs-9iO6_Z5_O6Im5iS6Poe0uCP4GMQ/preview" title="Interview with a master's student (Google Doc)" loading="lazy"></iframe><div class="doc-fallback"></div></div>
+    </div>
   </div>
 </div></section>
 
@@ -381,8 +392,6 @@ footer .label{color:var(--muted)}
 </div>
 <footer><div class="wrap"><a class="logo" href="../">Devonte Lodge</a><span class="label">Design Project B · University of Maryland · 2026</span><a class="back" href="../#case-studies">← All work</a></div></footer>
 <script>
-(function(){const tabs=[...document.querySelectorAll('.doc-tabs button')],fr=document.getElementById('ivFrame'),op=document.getElementById('ivOpen'),fb=fr&&fr.parentElement.querySelector('.doc-fallback a');
-  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t)); const u='https://docs.google.com/document/d/'+t.dataset.doc; if(fr) fr.src=u+'/preview'; op.href=u+'/edit?usp=sharing'; if(fb) fb.href=op.href;}));})();
 </script>
 <script>
 (function(){const els=[...document.querySelectorAll('[data-r]')]; if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
@@ -413,7 +422,6 @@ lb.addEventListener('touchend',e=>{if(tx===null||img.classList.contains('zoom'))
     paint(); fr._paint=paint;
     if(blocked&&ifr){ifr.remove(); fr.classList.add('nofr');}
   });
-  document.querySelectorAll('.doc-tabs button').forEach(b=>b.addEventListener('click',()=>{const fr=document.getElementById('ivFrame')?.parentElement||document.querySelector('.doc-frame'); fr.dataset.doc=b.dataset.doc; fr._paint&&fr._paint();}));
 })();
 </script>
 </body>
